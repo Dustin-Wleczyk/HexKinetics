@@ -1,0 +1,50 @@
+plugins { id 'hex.acceptance' }
+version='0.7.3+26.3.1'
+sourceSets { upstream; emi; rei }
+def fixtureOwner = rootProject.findProject(':hexmachina')
+def pair = providers.gradleProperty('hexmachinaIntegration').isPresent()
+if (fixtureOwner != null) {
+    dependencies { acceptanceCompileOnly project(':hexmachina') }
+    if (pair) tasks.named('stageAcceptance') { from fixtureOwner.tasks.named('jar') }
+} else {
+    def lock = new groovy.json.JsonSlurper().parse(rootProject.file('dependency-lock.json'))
+    def fixture = lock.find { it.scope == 'hexkinetics-acceptance' }
+    if (fixture == null) throw new GradleException('The HexKinetics export requires its locked HexMachina fixture input')
+    repositories.maven {
+        url = rootProject.file(providers.gradleProperty('hexLocalMaven').get())
+        metadataSources { artifact() }
+        content { includeGroup 'org.hexcasting.addons.fixture' }
+    }
+    dependencies.add('acceptanceCompileOnly', fixture.coordinate)
+    if (pair) {
+        def provider = configurations.detachedConfiguration(dependencies.create(fixture.coordinate))
+        tasks.named('stageAcceptance') {
+            from(provider) { rename { fixture.runtimeName } }
+        }
+    }
+}
+
+evaluationDependsOn('Common')
+def commonSources = project('Common').sourceSets.main
+sourceSets.main {
+    java.setSrcDirs(['Neoforge/src/main/java'])
+    kotlin.setSrcDirs(['Neoforge/src/main/java'])
+    resources.setSrcDirs(['Common/src/main/resources', 'Neoforge/src/main/resources'])
+}
+tasks.named('compileKotlin') {
+    compilerOptions.moduleName = 'hexkinetics-platform'
+    source(sourceSets.main.java)
+}
+dependencies {
+    compileOnly project('Common')
+}
+neoForge.mods.named('hexkinetics') { sourceSet commonSources }
+tasks.named('jar', Jar) {
+    from commonSources.output.classesDirs
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+tasks.named('runAcceptanceServer') {
+    classpathProvider.setFrom(configurations.runtimeClasspath)
+}
+
+apply from: rootProject.file('gradle/guide-overlay.gradle')

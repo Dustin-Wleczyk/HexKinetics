@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="hexkinetics"
+version="0.7.3+26.3.1"
+displayName="HexKinetics"
+authors="Sonunte, Talia"
+description='''Vector operations and kinetic spells for Hex Casting.'''
+[[dependencies.hexkinetics]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.98]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.hexkinetics]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.hexkinetics]]
+modId="hexcasting"
+type="required"
+versionRange="[1.0.0]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.hexkinetics]]
+modId="kotlinforforge"
+type="required"
+versionRange="[6.4.0,)"
+ordering="AFTER"
+side="BOTH"
+
+

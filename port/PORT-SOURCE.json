@@ -1,0 +1,15 @@
+{
+  "upstream": "https://github.com/Sonunte/HexKinetics.git",
+  "pinned_revision": "ab7a71b43c6e6eb4a5932327eff7d9b6d8de56ab",
+  "original_notice_files": {},
+  "target": {
+    "minecraft": "26.3",
+    "neoforge": "26.3.0.98",
+    "java": 25
+  },
+  "reference_rc3_jar": "hexkinetics-0.7.3+26.3.1.dev.sha256-73710770d834.jar",
+  "reference_rc3_sha256": "73710770d8347741993f0db56dded7d4a2168ce536648e8bfbed0cc35571fcc4",
+  "upstream_author_attribution": "Unverified. Upstream credits Sonunte, Talia.",
+  "locked_input_manifest": "dependency-lock.json",
+  "additional_packaged_notices": []
+}

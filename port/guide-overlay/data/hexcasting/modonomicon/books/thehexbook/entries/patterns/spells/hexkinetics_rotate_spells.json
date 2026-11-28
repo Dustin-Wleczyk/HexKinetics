@@ -1,0 +1,59 @@
+{
+  "category": "hexcasting:patterns/spells",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:arrow"
+  },
+  "id": "hexcasting:patterns/spells/hexkinetics_rotate_spells",
+  "name": "hexkinetics.entry.rotate_spells",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:rotate/spell",
+      "input": "guide.hexkinetics.patterns.spells.rotate_spells.0.input",
+      "op_id": "hexkinetics:rotate/spell",
+      "output": "",
+      "text": "guide.hexkinetics.patterns.spells.rotate_spells.0.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:rotate_two/spell",
+      "input": "guide.hexkinetics.patterns.spells.rotate_spells.1.input",
+      "op_id": "hexkinetics:rotate_two/spell",
+      "output": "",
+      "text": "guide.hexkinetics.patterns.spells.rotate_spells.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:rotate_block/spell",
+      "input": "guide.hexkinetics.patterns.spells.rotate_spells.2.input",
+      "op_id": "hexkinetics:rotate_block/spell",
+      "output": "",
+      "text": "guide.hexkinetics.patterns.spells.rotate_spells.2.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 10,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

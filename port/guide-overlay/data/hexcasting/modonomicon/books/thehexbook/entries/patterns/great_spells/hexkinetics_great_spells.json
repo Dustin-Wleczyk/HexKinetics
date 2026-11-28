@@ -1,0 +1,68 @@
+{
+  "category": "hexcasting:patterns/great_spells",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:cobweb"
+  },
+  "id": "hexcasting:patterns/great_spells/hexkinetics_great_spells",
+  "name": "hexkinetics.entry.great_kinetics",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:zero_g/spell",
+      "input": "guide.hexkinetics.patterns.great_spells.great_spells.0.input",
+      "op_id": "hexkinetics:zero_g/spell",
+      "output": "",
+      "text": "guide.hexkinetics.patterns.great_spells.great_spells.0.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_1",
+      "text": "guide.hexkinetics.patterns.great_spells.great_spells.1.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:fast/spell",
+      "input": "guide.hexkinetics.patterns.great_spells.great_spells.2.input",
+      "op_id": "hexkinetics:fast/spell",
+      "output": "",
+      "text": "guide.hexkinetics.patterns.great_spells.great_spells.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_3",
+      "text": "guide.hexkinetics.patterns.great_spells.great_spells.3.text",
+      "title": "",
+      "type": "modonomicon:text"
+    }
+  ],
+  "sort_number": 6,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

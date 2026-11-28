@@ -1,0 +1,55 @@
+{
+  "category": "hexcasting:patterns/great_spells",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:ender_eye"
+  },
+  "id": "hexcasting:patterns/great_spells/hexkinetics_greater_translocation",
+  "name": "hexkinetics.entry.greatertranslocation",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:move_block/spell",
+      "input": "guide.hexkinetics.patterns.great_spells.greater_translocation.0.input",
+      "op_id": "hexkinetics:move_block/spell",
+      "output": "",
+      "text": "guide.hexkinetics.patterns.great_spells.greater_translocation.0.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_1",
+      "text": "guide.hexkinetics.patterns.great_spells.greater_translocation.1.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_2",
+      "text": "guide.hexkinetics.patterns.great_spells.greater_translocation.2.text",
+      "title": "",
+      "type": "modonomicon:text"
+    }
+  ],
+  "sort_number": 6,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

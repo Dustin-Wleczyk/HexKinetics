@@ -1,0 +1,85 @@
+{
+  "category": "hexcasting:patterns",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:bone"
+  },
+  "id": "hexcasting:patterns/hexkinetics_math_actions",
+  "name": "hexkinetics.entry.hexkinetics_mathematics",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:reflection/const",
+      "input": "guide.hexkinetics.patterns.math_actions.0.input",
+      "op_id": "hexkinetics:reflection/const",
+      "output": "guide.hexkinetics.patterns.math_actions.0.output",
+      "text": "guide.hexkinetics.patterns.math_actions.0.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:hadamard/const",
+      "input": "guide.hexkinetics.patterns.math_actions.1.input",
+      "op_id": "hexkinetics:hadamard/const",
+      "output": "guide.hexkinetics.patterns.math_actions.1.output",
+      "text": "guide.hexkinetics.patterns.math_actions.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:round/const",
+      "input": "guide.hexkinetics.patterns.math_actions.2.input",
+      "op_id": "hexkinetics:round/const",
+      "output": "guide.hexkinetics.patterns.math_actions.2.output",
+      "text": "guide.hexkinetics.patterns.math_actions.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:get_vec/const",
+      "input": "guide.hexkinetics.patterns.math_actions.3.input",
+      "op_id": "hexkinetics:get_vec/const",
+      "output": "guide.hexkinetics.patterns.math_actions.3.output",
+      "text": "guide.hexkinetics.patterns.math_actions.3.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:get_vec_from/const",
+      "input": "guide.hexkinetics.patterns.math_actions.4.input",
+      "op_id": "hexkinetics:get_vec_from/const",
+      "output": "guide.hexkinetics.patterns.math_actions.4.output",
+      "text": "guide.hexkinetics.patterns.math_actions.4.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 3,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

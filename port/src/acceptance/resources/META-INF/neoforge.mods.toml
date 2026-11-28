@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="hexkinetics_acceptance"
+version="1"
+displayName="Disposable HexKinetics Acceptance Fixture"
+[[dependencies.hexkinetics_acceptance]]
+modId="hexkinetics"
+type="required"
+versionRange="[0.7.3,)"
+ordering="AFTER"
+side="BOTH"

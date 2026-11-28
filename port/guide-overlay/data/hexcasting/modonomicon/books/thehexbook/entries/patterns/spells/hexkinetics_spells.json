@@ -1,0 +1,70 @@
+{
+  "category": "hexcasting:patterns/spells",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:feather"
+  },
+  "id": "hexcasting:patterns/spells/hexkinetics_spells",
+  "name": "hexkinetics.entry.hexkinetics_spells",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:lesser_teleport/spell",
+      "input": "guide.hexkinetics.patterns.spells.spells.0.input",
+      "op_id": "hexkinetics:lesser_teleport/spell",
+      "output": "",
+      "text": "guide.hexkinetics.patterns.spells.spells.0.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_1",
+      "text": "guide.hexkinetics.patterns.spells.spells.1.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:swap/spell",
+      "input": "guide.hexkinetics.patterns.spells.spells.2.input",
+      "op_id": "hexkinetics:swap/spell",
+      "output": "",
+      "text": "guide.hexkinetics.patterns.spells.spells.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:projectile/spell",
+      "input": "guide.hexkinetics.patterns.spells.spells.3.input",
+      "op_id": "hexkinetics:projectile/spell",
+      "output": "",
+      "text": "guide.hexkinetics.patterns.spells.spells.3.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 10,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

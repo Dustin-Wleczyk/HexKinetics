@@ -1,0 +1,111 @@
+{
+  "category": "hexcasting:patterns",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:brick"
+  },
+  "id": "hexcasting:patterns/hexkinetics_actions",
+  "name": "hexkinetics.entry.hexkinetics_patterns",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:direction/const",
+      "input": "guide.hexkinetics.patterns.actions.0.input",
+      "op_id": "hexkinetics:direction/const",
+      "output": "guide.hexkinetics.patterns.actions.0.output",
+      "text": "guide.hexkinetics.patterns.actions.0.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:pixel/raycast",
+      "input": "guide.hexkinetics.patterns.actions.1.input",
+      "op_id": "hexkinetics:pixel/raycast",
+      "output": "guide.hexkinetics.patterns.actions.1.output",
+      "text": "guide.hexkinetics.patterns.actions.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:is_gravity/const",
+      "input": "guide.hexkinetics.patterns.actions.2.input",
+      "op_id": "hexkinetics:is_gravity/const",
+      "output": "guide.hexkinetics.patterns.actions.2.output",
+      "text": "guide.hexkinetics.patterns.actions.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:visibility/const",
+      "input": "guide.hexkinetics.patterns.actions.3.input",
+      "op_id": "hexkinetics:visibility/const",
+      "output": "guide.hexkinetics.patterns.actions.3.output",
+      "text": "guide.hexkinetics.patterns.actions.3.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:get_vehicle/const",
+      "input": "guide.hexkinetics.patterns.actions.4.input",
+      "op_id": "hexkinetics:get_vehicle/const",
+      "output": "guide.hexkinetics.patterns.actions.4.output",
+      "text": "guide.hexkinetics.patterns.actions.4.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:get_rider/const",
+      "input": "guide.hexkinetics.patterns.actions.5.input",
+      "op_id": "hexkinetics:get_rider/const",
+      "output": "guide.hexkinetics.patterns.actions.5.output",
+      "text": "guide.hexkinetics.patterns.actions.5.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexkinetics:get_shooter/const",
+      "input": "guide.hexkinetics.patterns.actions.6.input",
+      "op_id": "hexkinetics:get_shooter/const",
+      "output": "guide.hexkinetics.patterns.actions.6.output",
+      "text": "guide.hexkinetics.patterns.actions.6.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 4,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}
