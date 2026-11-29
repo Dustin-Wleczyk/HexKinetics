@@ -10,7 +10,7 @@ description='''Vector operations and kinetic spells for Hex Casting.'''
 [[dependencies.hexkinetics]]
 modId="neoforge"
 type="required"
-versionRange="[26.3.0.98]"
+versionRange="[26.3.0.98,26.3.0.102]"
 ordering="NONE"
 side="BOTH"
 [[dependencies.hexkinetics]]
