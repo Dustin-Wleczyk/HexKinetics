@@ -1,32 +1,10 @@
-# eclipse
-bin
-*.launch
-.settings
-.metadata
-.classpath
-.project
-
-# idea
-out
-*.ipr
-*.iws
-*.iml
-.idea
-
-# gradle
-build
-.gradle
-keys.properties
-changelog.md
-
-# other
-eclipse
-run
-
-
-
-Session.vim
-plot/
-
-doc/out.html
-doc/__pycache__/
+/.gradle/
+/.kotlin/
+**/build/
+**/.gradle/
+**/.kotlin/
+/.local-maven/
+/run/
+.DS_Store
+__pycache__/
+*.pyc

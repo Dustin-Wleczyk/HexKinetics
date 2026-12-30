@@ -1,13 +1,13 @@
 package net.sonunte.hexkinetics.common.casting.actions.math
 
-import at.petrak.hexcasting.api.spell.ConstMediaAction
-import at.petrak.hexcasting.api.spell.asActionResult
-import at.petrak.hexcasting.api.spell.casting.CastingContext
-import at.petrak.hexcasting.api.spell.iota.Iota
-import at.petrak.hexcasting.api.spell.iota.ListIota
-import at.petrak.hexcasting.api.spell.iota.Vec3Iota
-import at.petrak.hexcasting.api.spell.mishaps.MishapInvalidIota
-import at.petrak.hexcasting.api.spell.mishaps.MishapNotEnoughArgs
+import at.petrak.hexcasting.api.casting.castables.ConstMediaAction
+import at.petrak.hexcasting.api.casting.asActionResult
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
+import at.petrak.hexcasting.api.casting.iota.Iota
+import at.petrak.hexcasting.api.casting.iota.ListIota
+import at.petrak.hexcasting.api.casting.iota.Vec3Iota
+import at.petrak.hexcasting.api.casting.mishaps.MishapInvalidIota
+import at.petrak.hexcasting.api.casting.mishaps.MishapNotEnoughArgs
 import net.minecraft.world.phys.Vec3
 
 object OpGetVectorsFrom : ConstMediaAction {
@@ -15,7 +15,7 @@ object OpGetVectorsFrom : ConstMediaAction {
 	override val argc = 1
 
 
-    override fun execute(args: List<Iota>, ctx: CastingContext): List<Iota> {
+    override fun execute(args: List<Iota>, ctx: CastingEnvironment): List<Iota> {
         val poss = args.getListVec3(0, argc)
 
 
@@ -47,7 +47,7 @@ object OpGetVectorsFrom : ConstMediaAction {
         val result = mutableListOf<Vec3>()
 
         // Iterate through the vectors
-        for (i in 0 until vectors.size) {
+        for (i in 0 until (vectors.size - 1)) {
             val start = vectors[i]
             val end = vectors[i + 1]
 

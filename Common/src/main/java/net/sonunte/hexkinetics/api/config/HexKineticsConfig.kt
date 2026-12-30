@@ -1,7 +1,7 @@
 package net.sonunte.hexkinetics.api.config
 
 import at.petrak.hexcasting.api.HexAPI
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 
 object HexKineticsConfig {
     interface CommonConfigAccess { }
@@ -12,7 +12,7 @@ object HexKineticsConfig {
         val moveTileEntities: Boolean
         val exampleConstActionCost: Int
 
-        fun isTranslocationAllowed(blockId: ResourceLocation): Boolean
+        fun isTranslocationAllowed(blockId: Identifier): Boolean
 
         companion object {
             const val DEF_MIN_COST = 0.0001
@@ -26,10 +26,10 @@ object HexKineticsConfig {
 
     // Simple extensions for resource location configs
     @JvmStatic
-    fun anyMatch(keys: MutableList<out String>, key: ResourceLocation): Boolean {
+    fun anyMatch(keys: MutableList<out String>, key: Identifier): Boolean {
         for (s in keys) {
-            if (ResourceLocation.isValidResourceLocation(s)) {
-                val rl = ResourceLocation(s)
+            if (Identifier.tryParse(s) != null) {
+                val rl = Identifier.parse(s)
                 if (rl == key) {
                     return true
                 }
@@ -38,7 +38,7 @@ object HexKineticsConfig {
         return false
     }
 
-    fun noneMatch(keys: MutableList<out String>, key: ResourceLocation): Boolean {
+    fun noneMatch(keys: MutableList<out String>, key: Identifier): Boolean {
         return !anyMatch(keys, key)
     }
 
@@ -49,7 +49,7 @@ object HexKineticsConfig {
             get() = throw IllegalStateException("Attempted to access property of Dummy Config Object")
         override val exampleConstActionCost: Int
             get() = throw IllegalStateException("Attempted to access property of Dummy Config Object")
-        override fun isTranslocationAllowed(blockId: ResourceLocation): Boolean {
+        override fun isTranslocationAllowed(blockId: Identifier): Boolean {
             throw IllegalStateException("Attempted to access property of Dummy Config Object")
         }
     }

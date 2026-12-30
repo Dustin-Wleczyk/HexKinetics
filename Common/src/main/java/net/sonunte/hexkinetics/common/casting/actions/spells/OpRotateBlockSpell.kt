@@ -1,13 +1,13 @@
 package net.sonunte.hexkinetics.common.casting.actions.spells
 
 import at.petrak.hexcasting.api.misc.MediaConstants
-import at.petrak.hexcasting.api.spell.ParticleSpray
-import at.petrak.hexcasting.api.spell.RenderedSpell
-import at.petrak.hexcasting.api.spell.SpellAction
-import at.petrak.hexcasting.api.spell.casting.CastingContext
-import at.petrak.hexcasting.api.spell.getVec3
-import at.petrak.hexcasting.api.spell.iota.Iota
-import at.petrak.hexcasting.xplat.IXplatAbstractions
+import at.petrak.hexcasting.api.casting.ParticleSpray
+import at.petrak.hexcasting.api.casting.RenderedSpell
+import at.petrak.hexcasting.api.casting.castables.SpellAction
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
+import at.petrak.hexcasting.api.casting.getVec3
+import at.petrak.hexcasting.api.casting.iota.Iota
+import net.sonunte.hexkinetics.xplat.IXplatAbstractions
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
@@ -21,28 +21,28 @@ import kotlin.math.abs
 object OpRotateBlockSpell : SpellAction {
 
 	override val argc = 2
-	private const val COST = (MediaConstants.DUST_UNIT * 0.125).toInt()
+	private const val COST = (MediaConstants.DUST_UNIT * 0.125).toLong()
 
-	override fun execute(args: List<Iota>, ctx: CastingContext): Triple<RenderedSpell, Int, List<ParticleSpray>> {
+	override fun execute(args: List<Iota>, ctx: CastingEnvironment): SpellAction.Result {
 		val target = args.getVec3(0, argc)
 		val rotation = args.getVec3(1, argc)
 		ctx.assertVecInRange(target)
 
-		return Triple(
+		return SpellAction.Result(
 			Spell(target, rotation),
-			COST,
+			COST.toLong(),
 			listOf(ParticleSpray.burst(target, 2.0, 100))
 		)
 	}
 
 	private data class Spell(val target: Vec3, val rotation: Vec3) : RenderedSpell {
 
-		override fun cast(ctx: CastingContext) {
-			val blockPos = BlockPos(target)
+		override fun cast(ctx: CastingEnvironment) {
+			val blockPos = BlockPos.containing(target)
 			val blockDirection = getDirectionFromVector(rotation.normalize())
 			val blockState = ctx.world.getBlockState(blockPos)
 
-			if (!ctx.canEditBlockAt(blockPos) || !IXplatAbstractions.INSTANCE.isBreakingAllowed(ctx.world, blockPos, blockState, ctx.caster))
+			if (!ctx.canEditBlockAt(blockPos) || !IXplatAbstractions.INSTANCE.isBreakingAllowed(ctx.world, blockPos, blockState, ctx.castingEntity))
 				return
 
 			setBlockDirection(ctx.world, blockPos, blockDirection)

@@ -1,10 +1,10 @@
 package net.sonunte.hexkinetics.common.casting.actions
 
-import at.petrak.hexcasting.api.spell.ConstMediaAction
-import at.petrak.hexcasting.api.spell.asActionResult
-import at.petrak.hexcasting.api.spell.casting.CastingContext
-import at.petrak.hexcasting.api.spell.getEntity
-import at.petrak.hexcasting.api.spell.iota.Iota
+import at.petrak.hexcasting.api.casting.castables.ConstMediaAction
+import at.petrak.hexcasting.api.casting.asActionResult
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
+import at.petrak.hexcasting.api.casting.getEntity
+import at.petrak.hexcasting.api.casting.iota.Iota
 
 object OpExampleConstMediaAction : ConstMediaAction {
 	/**
@@ -20,9 +20,9 @@ object OpExampleConstMediaAction : ConstMediaAction {
 	 * Returns the list of iotas that should be added back to the stack as the
 	 * result of this action executing.
 	 */
-	override fun execute(args: List<Iota>, ctx: CastingContext): List<Iota> {
-		val otherEntity = args.getEntity(0, argc)
-		val isAlly = otherEntity.isAlliedTo(ctx.caster)
+	override fun execute(args: List<Iota>, ctx: CastingEnvironment): List<Iota> {
+		val otherEntity = args.getEntity(ctx.world, 0, argc)
+		val isAlly = otherEntity.isAlliedTo(ctx.castingEntity)
 		// all types that can be converted to an iota will have .asActionResult
 		// defined for them to make them easy to return as the result of an Action.
 		return isAlly.asActionResult

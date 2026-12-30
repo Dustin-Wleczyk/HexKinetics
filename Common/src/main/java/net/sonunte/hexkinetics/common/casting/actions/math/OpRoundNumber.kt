@@ -1,10 +1,10 @@
 package net.sonunte.hexkinetics.common.casting.actions.math
 
-import at.petrak.hexcasting.api.spell.ConstMediaAction
-import at.petrak.hexcasting.api.spell.asActionResult
-import at.petrak.hexcasting.api.spell.casting.CastingContext
-import at.petrak.hexcasting.api.spell.getNumOrVec
-import at.petrak.hexcasting.api.spell.iota.Iota
+import at.petrak.hexcasting.api.casting.castables.ConstMediaAction
+import at.petrak.hexcasting.api.casting.asActionResult
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
+import at.petrak.hexcasting.api.casting.getNumOrVec
+import at.petrak.hexcasting.api.casting.iota.Iota
 import net.minecraft.world.phys.Vec3
 import kotlin.math.roundToInt
 
@@ -12,7 +12,7 @@ object OpRoundNumber : ConstMediaAction {
 
 	override val argc = 1
 
-	override fun execute(args: List<Iota>, ctx: CastingContext): List<Iota> {
+	override fun execute(args: List<Iota>, ctx: CastingEnvironment): List<Iota> {
 		val num = args.getNumOrVec(0, argc)
 
 		return num.map(

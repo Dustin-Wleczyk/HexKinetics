@@ -1,44 +1,56 @@
 package net.sonunte.hexkinetics.common.casting.actions.great_spells
 
 import at.petrak.hexcasting.api.misc.MediaConstants
-import at.petrak.hexcasting.api.spell.*
-import at.petrak.hexcasting.api.spell.casting.CastingContext
-import at.petrak.hexcasting.api.spell.iota.Iota
+import at.petrak.hexcasting.api.casting.*
+import at.petrak.hexcasting.api.casting.castables.*
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
+import at.petrak.hexcasting.api.casting.iota.Iota
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.player.Player
 
 object OpZeroG : SpellAction {
 
-	override val argc = 2
+	override fun hasCastingSound(env:CastingEnvironment)=env.isEnlightened
+ override fun awardsCastingStat(env:CastingEnvironment)=env.isEnlightened
+ override val argc = 2
 	private val entityTicks = HashMap<Entity, Int>()
 	private var ticks = 0
-	override val isGreat = true
+	
 
-	override fun execute(args: List<Iota>, ctx: CastingContext): Triple<RenderedSpell, Int, List<ParticleSpray>> {
-		val target = args.getEntity(0, argc)
+	override fun execute(args: List<Iota>, ctx: CastingEnvironment): SpellAction.Result {
+		val target = args.getEntity(ctx.world, 0, argc)
 		val time = args.getDouble(1, argc)
 
 		ctx.assertEntityInRange(target)
 
 
-		return Triple(
+		return SpellAction.Result(
 			Spell(target, time),
 			if (time in 0.0..1.0){
-				time.toInt() * MediaConstants.DUST_UNIT
+				time.toLong() * MediaConstants.DUST_UNIT
 			}else{
-				(time * 2).toInt() * MediaConstants.DUST_UNIT
+				(time * 2).toLong() * MediaConstants.DUST_UNIT
 			},
 			listOf(ParticleSpray.burst(target.position().add(0.0, target.eyeHeight / 2.0, 0.0),1.0)),
 		)
 	}
 
 	private data class Spell(val target: Entity, val time: Double) : RenderedSpell {
-		override fun cast(ctx: CastingContext) {
+		override fun cast(ctx: CastingEnvironment) {
+            if (!ctx.isEnlightened) {
+                val player = ctx.castingEntity as? net.minecraft.server.level.ServerPlayer
+                if (player != null) {
+                    player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("hexcasting.message.cant_great_spell"))
+                    at.petrak.hexcasting.api.HexAPI.instance().failedGreatSpell(player)
+                }
+                return
+            }
+
 			if (!target.isNoGravity || entityTicks.containsKey(target)) {
 				ticks = time.toInt() * 20
 				entityTicks[target] = ticks
 				target.isNoGravity = true
-				target.hurtMarked = true //needed to apply motion I think
+				target.syncVelocity = true
 			}
 		}
 	}
@@ -64,7 +76,7 @@ object OpZeroG : SpellAction {
 						entity.deltaMovement.y * 0.01,
 						entity.deltaMovement.z * 0.1
 					)
-					entity.hurtMarked = true
+					entity.syncVelocity = true
 					entityTicks[entity] = ticks - 1
 				}
 			} else {

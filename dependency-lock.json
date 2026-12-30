@@ -1,0 +1,21 @@
+[
+  {
+    "scope": "pinned-base",
+    "coordinate": "at.petrak.hexcasting:hexcasting:1.0.0+26.3.r35.2c710261421d",
+    "path": "at/petrak/hexcasting/hexcasting/1.0.0+26.3.r35.2c710261421d/hexcasting-1.0.0+26.3.r35.2c710261421d.jar",
+    "sha256": "2c710261421dbd414c0f42f3c8608d163094c44f21bc006636b058e0a606c850"
+  },
+  {
+    "scope": "pinned-base",
+    "coordinate": "at.petrak.hexcasting:hexcasting:1.0.0+26.3.r35.2c710261421d",
+    "path": "at/petrak/hexcasting/hexcasting/1.0.0+26.3.r35.2c710261421d/hexcasting-1.0.0+26.3.r35.2c710261421d.pom",
+    "sha256": "3e1793d25e0f3c43c74c60f219a07e8e478278f60b659ceb9c74e299e367fe30"
+  },
+  {
+    "coordinate": "org.hexcasting.addons.fixture:hexmachina:1.0.0+26.3.1.r34.abbd7386d003",
+    "path": "org/hexcasting/addons/fixture/hexmachina/1.0.0+26.3.1.r34.abbd7386d003/hexmachina-1.0.0+26.3.1.r34.abbd7386d003.jar",
+    "sha256": "abbd7386d0032652fde0c123191295dfd7ae63078f293f5e91bbd169ea751161",
+    "scope": "hexkinetics-acceptance",
+    "runtimeName": "hexmachina-1.0.0+26.3.1.jar"
+  }
+]
